@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
    family 이름 'Pretendard Variable' 이 생성기 --op-font-sans 와 tailwind sans 의 첫 항목과 같다. */
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
+import { verification } from '../site.config.mjs';
 
 /* 소개 문구. 면 A/B 의 실제 카피에서 뽑아 이어 붙인 것이다.
    새 문구를 지어내지 않는다. 카피가 바뀌면 여기도 같이 손본다.
@@ -25,8 +26,24 @@ const TITLE = '온팜 | 들르면, 건강이 켜집니다';
 const FAVICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 153 153'%3E%3Crect width='153' height='153' rx='34' fill='%23FFFFFF'/%3E%3Cg fill='%23FF6900' transform='translate(0 51.5)'%3E%3Cpath d='M128.05 0.98L23.01 0.98C10.17 0.98 -0.28 11.43 -0.28 24.27C-0.28 37.11 10.17 47.56 23.01 47.56L128.05 47.56C140.89 47.56 151.34 37.11 151.34 24.27C151.34 11.43 140.89 0.98 128.05 0.98M128.05 36.98L23.01 36.98C16 36.98 10.3 31.28 10.3 24.27C10.3 17.26 16 11.56 23.01 11.56L128.05 11.56C135.06 11.56 140.77 17.26 140.77 24.27C140.77 31.28 135.06 36.98 128.05 36.98 Z'/%3E%3Cpath d='M24.2 16.99C20.19 16.99 16.92 20.26 16.92 24.27C16.92 28.29 20.19 31.55 24.2 31.55C28.22 31.55 31.48 28.29 31.48 24.27C31.48 20.26 28.22 16.99 24.2 16.99 Z'/%3E%3C/g%3E%3C/svg%3E";
 
+/* 검색 등록(소유 확인) 메타 태그. site.config.mjs 의 verification 값이 비어 있으면 아무것도 내지 않는다.
+   메타 태그 한 줄을 통째로 붙여 넣은 경우에도 content 값만 골라 쓴다. */
+function verificationValue(raw: string): string {
+  const text = (raw || '').trim();
+  const found = /content\s*=\s*["']([^"']+)["']/i.exec(text);
+  const value = (found ? found[1] : text).trim();
+  return /^[A-Za-z0-9_\-.=:+/]+$/.test(value) ? value : '';
+}
+const NAVER_VERIFY = verificationValue(verification.naver);
+const GOOGLE_VERIFY = verificationValue(verification.google);
+const VERIFICATION: Metadata['verification'] = {
+  ...(GOOGLE_VERIFY ? { google: GOOGLE_VERIFY } : {}),
+  ...(NAVER_VERIFY ? { other: { 'naver-site-verification': NAVER_VERIFY } } : {})
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://onpharm.kr/'),
+  ...(GOOGLE_VERIFY || NAVER_VERIFY ? { verification: VERIFICATION } : {}),
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/' },

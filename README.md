@@ -182,6 +182,21 @@ npx tsc --noEmit
 `main` 에 푸시하면 `.github/workflows/deploy.yml` 이 `next build` → `out/` →
 GitHub Pages 로 올립니다. 커스텀 도메인은 `public/CNAME` (`onpharm.kr`).
 
+## 온팜 이야기 (글 창고)
+
+미리 써 둔 글을 화요일과 금요일에 한 편씩 올리는 틀입니다. 화면은 `/journal/` 입니다.
+글 쓰는 법, 게시 순서, 점검 돌리는 법, 금지 표현 목록 고치는 법은 [`content/README.md`](content/README.md) 에 있습니다.
+
+| 자리 | 역할 |
+|------|------|
+| `content/queue/` · `content/journal/` | 대기 글 · 게시된 글 |
+| `site.config.mjs` | 메뉴 이름, 소개 문구, 검색 등록 값 |
+| `app/journal/` · `app/lib/journal/` | 목록과 본문 화면, RSS, 원고 읽기 |
+| `app/sitemap.ts` | sitemap.xml (예전 `public/sitemap.xml` 을 대신함) |
+| `scripts/qa/journal_lint.py` · `journal_banned.json` | 원고 점검과 금지 표현 목록 |
+| `scripts/journal/publish.py` | 대기 글 한 편을 게시 폴더로 옮김 |
+| `.github/workflows/journal-publish.yml` · `journal-check.yml` | 예약 게시 · 풀 리퀘스트 점검 |
+
 ## 구조
 
 ```
