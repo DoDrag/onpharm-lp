@@ -1,0 +1,527 @@
+/* =========================================================================
+   글 창고(온팜 이야기) 화면 전용 스타일. app/journal/layout.tsx 가 불러온다.
+
+   - Tailwind 유틸리티를 쓰지 않는다(tailwind.config.ts 의 content 범위 밖이고, 셸 CSS 와 같은 방식이다).
+   - 색, 모서리, 글꼴은 생성기 CSS 의 :root 토큰(--op-*)을 그대로 쓴다. 새 색을 들이지 않는다.
+     크림(#FEF9F4)은 생성기가 .op-page 안에서만 정의하므로 같은 값을 여기 한 번 더 적었다.
+   - 글자 크기와 여백은 면 A 의 값을 따른다: 제목 32, 리드 20, 본문 18/1.75, 구역 여백 90(좁은 화면 64).
+   - 머리 바와 바닥글은 app/globals.css 의 .op-shell-* 을 그대로 쓴다. 버튼은 .op-btn 을 그대로 쓴다.
+   - 자간 0. 강조색은 오렌지 하나. 오렌지는 읽는 글자색으로 쓰지 않는다(밑줄, 점, 버튼에만).
+   ========================================================================= */
+
+.opj {
+  --opj-cream: #FEF9F4;
+  display: block;
+  background: var(--op-bg);
+  color: var(--op-ink);
+  font-family: var(--op-font-sans);
+  font-size: 18px;
+  line-height: 1.75;
+  font-weight: 400;
+  letter-spacing: 0;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.opj *,
+.opj *::before,
+.opj *::after {
+  box-sizing: border-box;
+}
+
+.opj-inner {
+  width: 100%;
+  max-width: var(--op-inner-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.opj-inner--narrow {
+  max-width: 868px; /* 글 폭 820 + 좌우 24. 면 A 의 자주 묻는 질문 칸과 같은 폭 */
+}
+
+/* ---- 목록 화면 머리 ---------------------------------------------------- */
+.opj-head {
+  padding: 72px 0 64px;
+  background: var(--opj-cream);
+  text-align: center;
+}
+.opj-head__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.opj-head__lead {
+  max-width: 36em;
+  margin: 16px auto 0;
+  text-wrap: balance; /* 마지막 줄에 낱말 하나만 남지 않게 */
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--op-gray);
+}
+
+/* ---- 목록 -------------------------------------------------------------- */
+.opj-list-sec {
+  padding: 56px 0 90px;
+}
+.opj-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--op-line);
+}
+.opj-item {
+  border-bottom: 1px solid var(--op-line);
+}
+.opj-item__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 36px 0;
+  color: inherit;
+  text-decoration: none;
+}
+.opj-item__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.opj-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--op-gray);
+}
+.opj-item__title {
+  margin: 10px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--op-dur-fast) var(--op-ease);
+}
+.opj-item__desc {
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--op-gray);
+}
+.opj-item__cover {
+  flex: 0 0 auto;
+  width: 220px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  background: var(--op-orange-tint);
+}
+@media (hover: hover) and (pointer: fine) {
+  .opj-item__link:hover .opj-item__title {
+    text-decoration-color: var(--op-orange);
+  }
+}
+.opj-item__link:focus-visible {
+  outline: 2px solid var(--op-orange);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.opj-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--op-orange);
+  border-radius: var(--op-radius-pill);
+  background: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--op-charcoal);
+}
+
+.opj-empty {
+  padding: 56px 24px;
+  border-radius: var(--op-radius-card);
+  background: var(--opj-cream);
+  text-align: center;
+}
+.opj-empty__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--op-charcoal);
+}
+.opj-empty__text {
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--op-gray);
+}
+
+/* ---- 본문 화면 --------------------------------------------------------- */
+.opj-post {
+  padding: 64px 0 90px;
+}
+.opj-note {
+  margin: 0 0 32px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--op-orange-tint);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--op-charcoal);
+}
+.opj-eyebrow {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--op-charcoal);
+}
+/* 면 A 의 작은 머리글과 같은 캡슐 점(BI 심볼의 모양) */
+.opj-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: var(--op-radius-pill);
+  background: var(--op-orange);
+  vertical-align: 2px;
+}
+.opj-eyebrow a {
+  color: inherit;
+  text-decoration: none;
+}
+.opj-eyebrow a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--op-orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.opj-eyebrow a:focus-visible {
+  outline: 2px solid var(--op-orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.opj-post__title {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.opj-post__date {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--op-gray);
+}
+.opj-post__head {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--op-line);
+}
+.opj-post__cover {
+  width: 100%;
+  margin: 40px 0 0;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: var(--op-radius-card);
+  background: var(--op-orange-tint);
+}
+
+/* ---- 본문 글(마크다운에서 나온 태그) -------------------------------------
+   Tailwind preflight 가 제목 크기, 목록 점, 문단 여백을 전부 지우므로 여기서 다시 준다. */
+.opj-body {
+  margin-top: 40px;
+}
+.opj-body > :first-child {
+  margin-top: 0;
+}
+.opj-body p {
+  margin: 20px 0 0;
+}
+.opj-body h2 {
+  margin: 56px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.opj-body h3 {
+  margin: 40px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.opj-body h4 {
+  margin: 32px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.opj-body strong {
+  font-weight: 700;
+  color: var(--op-charcoal);
+}
+.opj-body a,
+.opj-sources__list a {
+  color: var(--op-charcoal);
+  text-decoration: underline;
+  text-decoration-color: var(--op-orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.opj-body a:hover,
+.opj-sources__list a:hover {
+  background: var(--op-orange-tint);
+}
+.opj-body a:focus-visible,
+.opj-sources__list a:focus-visible {
+  outline: 2px solid var(--op-orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.opj-body ul,
+.opj-body ol {
+  margin: 20px 0 0;
+  padding-left: 1.4em;
+}
+.opj-body ul {
+  list-style: disc;
+}
+.opj-body ol {
+  list-style: decimal;
+}
+.opj-body li {
+  margin-top: 8px;
+  padding-left: 2px;
+}
+.opj-body li::marker {
+  color: var(--op-gray);
+}
+.opj-body li > ul,
+.opj-body li > ol {
+  margin-top: 8px;
+}
+.opj-body blockquote {
+  margin: 28px 0 0;
+  padding: 22px 26px;
+  border-radius: 16px;
+  background: var(--opj-cream);
+  color: var(--op-charcoal);
+}
+.opj-body blockquote > :first-child {
+  margin-top: 0;
+}
+.opj-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 32px auto 0;
+  border-radius: 16px;
+}
+.opj-body hr {
+  margin: 48px 0 0;
+  border: 0;
+  border-top: 1px solid var(--op-line);
+}
+.opj-body code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--op-bg-gray);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.opj-body pre {
+  margin: 24px 0 0;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--op-bg-gray);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+.opj-body pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+/* 표는 좁은 화면에서 이 칸 안에서만 옆으로 민다(화면 전체가 밀리지 않게). */
+.opj-table {
+  margin: 28px 0 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.opj-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.opj-table th,
+.opj-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--op-line);
+  text-align: left;
+  vertical-align: top;
+}
+.opj-table th {
+  border-bottom-color: var(--op-charcoal);
+  font-weight: 700;
+  color: var(--op-charcoal);
+  white-space: nowrap;
+}
+
+/* ---- 출처 -------------------------------------------------------------- */
+.opj-sources {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--op-line);
+}
+.opj-sources__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.opj-sources__list {
+  margin: 12px 0 0;
+  padding-left: 1.4em;
+  list-style: decimal;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--op-gray);
+}
+.opj-sources__list li {
+  margin-top: 6px;
+  padding-left: 2px;
+}
+
+/* ---- 맨 아래 띠: 첫 화면으로 가는 버튼 하나 ------------------------------ */
+.opj-close {
+  padding: 64px 0 72px;
+  background: var(--opj-cream);
+  text-align: center;
+}
+/* 면 A 와 같은 알약 모양 버튼(.op-btn 의 색과 글자는 그대로 두고 모양과 크기만 맞춘다) */
+.opj-close__btn {
+  min-width: 260px;
+  min-height: 60px;
+  padding: 0 40px;
+  border-radius: var(--op-radius-pill);
+  font-size: 18px;
+}
+
+@media (max-width: 767px) {
+  .opj {
+    font-size: 17px;
+  }
+  .opj-inner {
+    padding: 0 20px;
+  }
+  .opj-head {
+    padding: 48px 0 44px;
+  }
+  .opj-head__title {
+    font-size: 26px;
+  }
+  .opj-head__lead {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .opj-list-sec {
+    padding: 32px 0 64px;
+  }
+  .opj-item__link {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 18px;
+    padding: 28px 0;
+  }
+  .opj-item__cover {
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+  }
+  .opj-item__title {
+    font-size: 20px;
+    line-height: 1.45;
+  }
+  .opj-item__desc {
+    font-size: 16px;
+  }
+  .opj-empty {
+    padding: 40px 20px;
+  }
+  .opj-empty__title {
+    font-size: 20px;
+  }
+  .opj-empty__text {
+    font-size: 16px;
+  }
+  .opj-post {
+    padding: 40px 0 64px;
+  }
+  .opj-eyebrow {
+    font-size: 15px;
+  }
+  .opj-post__title {
+    font-size: 26px;
+    line-height: 1.4;
+  }
+  .opj-post__head {
+    padding-bottom: 24px;
+  }
+  .opj-post__cover {
+    margin-top: 28px;
+    border-radius: 16px;
+  }
+  .opj-body {
+    margin-top: 28px;
+  }
+  .opj-body h2 {
+    margin-top: 44px;
+    font-size: 21px;
+  }
+  .opj-body h3 {
+    margin-top: 32px;
+    font-size: 18px;
+  }
+  .opj-body h4 {
+    font-size: 17px;
+  }
+  .opj-body blockquote {
+    padding: 18px 20px;
+  }
+  .opj-table table {
+    font-size: 15px;
+  }
+  .opj-sources {
+    margin-top: 48px;
+    padding-top: 24px;
+  }
+  .opj-sources__list {
+    font-size: 15px;
+  }
+  .opj-close {
+    padding: 44px 0 52px;
+  }
+  .opj-close__btn {
+    min-width: 0;
+    min-height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opj-item__title {
+    transition: none;
+  }
+}

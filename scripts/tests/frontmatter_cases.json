@@ -1,0 +1,51 @@
+{
+  "_help": "머리말 읽기 시험. 점검 스크립트(파이썬)와 사이트(app/lib/journal/frontmatter.mjs)가 같은 원고를 같게 읽는지 두 쪽 시험이 이 파일을 함께 쓴다. meta 는 읽은 결과, error 가 true 면 두 쪽 모두 읽기를 거부해야 한다.",
+  "cases": [
+    {
+      "name": "기본 꼴",
+      "text": "---\ntitle: 첫 글\ndescription: 설명 한 줄입니다.\nslug: first-post\ndate: 2026-12-15\nkeywords: [발효 노니, 동네 약국]\nsources:\n  - name: 자료 하나\n    url: https://example.com/a\n  - name: 자료 둘\n    url: https://example.com/b?x=1\ndraft: false\n---\n\n본문입니다.\n",
+      "meta": {
+        "title": "첫 글", "description": "설명 한 줄입니다.", "slug": "first-post", "date": "2026-12-15",
+        "keywords": ["발효 노니", "동네 약국"],
+        "sources": [{ "name": "자료 하나", "url": "https://example.com/a" }, { "name": "자료 둘", "url": "https://example.com/b?x=1" }],
+        "draft": false
+      },
+      "body": "\n본문입니다.\n"
+    },
+    {
+      "name": "따옴표와 빈 값과 주석",
+      "text": "---\n# 주석 줄\ntitle: \"쌍점: 이 있는 \\\"제목\\\"\"\ndescription: '작은따옴표 안의 '' 하나'\nslug: quoted\ndate:\ncover: # 아직 없음\nkeywords:\n  - 하나\n  - \"둘, 셋\"\ndraft: true\n---\n본문\n",
+      "meta": {
+        "title": "쌍점: 이 있는 \"제목\"", "description": "작은따옴표 안의 ' 하나", "slug": "quoted", "date": "", "cover": "",
+        "keywords": ["하나", "둘, 셋"], "draft": true
+      },
+      "body": "본문\n"
+    },
+    {
+      "name": "허용 표시와 윈도 줄 끝과 BOM",
+      "text": "\ufeff---\r\ntitle: 제목\r\nallow:\r\n  - word: 효과\r\n    reason: 제품과 무관한 인용\r\nsources:\r\n- name: 붙여 쓴 목록\r\n  url: http://example.com\r\n---\r\n본문\r\n",
+      "meta": {
+        "title": "제목",
+        "allow": [{ "word": "효과", "reason": "제품과 무관한 인용" }],
+        "sources": [{ "name": "붙여 쓴 목록", "url": "http://example.com" }]
+      },
+      "body": "본문\n"
+    },
+    { "name": "한 줄 목록의 따옴표", "text": "---\nkeywords: [\"가, 나\", '다', 라]\n---\n", "meta": { "keywords": ["가, 나", "다", "라"] }, "body": "" },
+    { "name": "빈 한 줄 목록", "text": "---\nkeywords: []\n---\n", "meta": { "keywords": [] }, "body": "" },
+    { "name": "머리말 없음", "text": "본문만 있는 글\n", "error": true },
+    { "name": "닫는 줄 없음", "text": "---\ntitle: 제목\n본문\n", "error": true },
+    { "name": "같은 칸 두 번", "text": "---\ntitle: 하나\ntitle: 둘\n---\n", "error": true },
+    { "name": "값 안의 쌍점", "text": "---\ntitle: 온팜: 이야기\n---\n", "error": true },
+    { "name": "값 뒤의 주석", "text": "---\ndraft: true # 초안\n---\n", "error": true },
+    { "name": "값 안의 주석 표시", "text": "---\ntitle: 온팜 #1\n---\n", "error": true },
+    { "name": "탭 들여쓰기", "text": "---\nsources:\n\t- name: 가\n---\n", "error": true },
+    { "name": "닫히지 않은 따옴표", "text": "---\ntitle: \"열기만\n---\n", "error": true },
+    { "name": "닫히지 않은 목록", "text": "---\nkeywords: [가, 나\n---\n", "error": true },
+    { "name": "여러 줄 글 표시", "text": "---\ndescription: |\n  여러 줄\n---\n", "error": true },
+    { "name": "한 줄 묶음", "text": "---\nsources: {name: 가}\n---\n", "error": true },
+    { "name": "글과 묶음이 섞인 목록", "text": "---\nsources:\n  - 그냥 글\n  - name: 가\n---\n", "error": true },
+    { "name": "들여쓴 칸 이름", "text": "---\n  title: 제목\n---\n", "error": true },
+    { "name": "칸 이름 없는 줄", "text": "---\n제목만 적음\n---\n", "error": true }
+  ]
+}

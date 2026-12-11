@@ -31,6 +31,7 @@ import { BrandLogo } from './components/BrandLogo';
    고객 페이지 번들에 면 B 가 따라온다 — 그게 분리 이전의 실제 누수였다. */
 import { FACE_A_HTML } from './generated/faceA';
 import { APPLY_HASH, PARTNER_PATH } from './lib/gate';
+import { journal } from '../site.config.mjs';
 
 /** 예전 한 페이지 구조에서 면 B 를 열던 해시. 지금은 리다이렉트 대상일 뿐이다. */
 const LEGACY_PARTNER_HASH = '#partner';
@@ -44,6 +45,10 @@ const TXT = {
   footLink: '파트너 안내 보기',
   instaLabel: '온팜 인스타그램 (새 창)'
 } as const;
+
+/** 글 창고(온팜 이야기)에 보이는 글 수. next.config.mjs 가 빌드할 때 세어 넣는다.
+    한 편 이상일 때만 바닥글에 글 창고 줄이 나온다. 이름과 주소는 site.config.mjs 에서 바꾼다. */
+const JOURNAL_POST_COUNT = Number(process.env.NEXT_PUBLIC_JOURNAL_POST_COUNT || '0');
 
 /** 온팜 공식 인스타그램(2026-11-11 대표 지시로 바닥글에 연결). 아이콘은 흰 선 한 가지 색 - 인스타 고유색은 쓰지 않는다(BI 단일 강조색). */
 const INSTAGRAM_URL = 'https://www.instagram.com/onpharm_official/';
@@ -97,6 +102,13 @@ export default function HomePage() {
             <BrandLogo />
           </span>
           <div className="op-shell-foot__right">
+            {JOURNAL_POST_COUNT > 0 ? (
+              <p className="op-shell-foot__line">
+                <a className="op-shell-foot__link" href={journal.path}>
+                  {journal.name}
+                </a>
+              </p>
+            ) : null}
             <p className="op-shell-foot__line">
               <span className="op-shell-foot__q">{TXT.footQuestion}</span>
               <a className="op-shell-foot__link" href={PARTNER_PATH}>
