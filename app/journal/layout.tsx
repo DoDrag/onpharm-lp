@@ -33,67 +33,70 @@ export default function JournalLayout({ children }: { children: ReactNode }) {
       <a className="op-skip" href="#opj-main">
         {TXT.skip}
       </a>
-      <header className="op-shell-bar">
-        <div className="op-shell-bar__inner">
-          <a className="op-shell-logo" href="/" aria-label={TXT.homeLabel}>
-            <BrandLogo />
-          </a>
-          <a className="op-shell-link" href={journal.path}>
-            {journal.name}
-          </a>
-        </div>
-      </header>
-
-      <main id="opj-main" className="opj">
-        {children}
-      </main>
-
-      <footer className="op-shell-foot">
-        <div className="op-shell-foot__inner">
-          <span className="op-shell-foot__logo" role="img" aria-label="온팜">
-            <BrandLogo />
-          </span>
-          <div className="op-shell-foot__right">
-            {hasPosts ? (
-              <p className="op-shell-foot__line">
-                <a className="op-shell-foot__link" href={journal.path}>
-                  {journal.name}
-                </a>
-              </p>
-            ) : null}
-            <p className="op-shell-foot__line">
-              <span className="op-shell-foot__q">{TXT.footQuestion}</span>
-              <a className="op-shell-foot__link" href={PARTNER_PATH}>
-                {TXT.footLink}
-              </a>
-            </p>
-            <a
-              className="op-shell-foot__sns"
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={TXT.instaLabel}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                width="22"
-                height="22"
-                aria-hidden="true"
-                focusable="false"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
-              </svg>
+      {/* 글이 짧아도 바닥글이 화면 맨 아래에 놓이게 세로로 쌓는 칸 */}
+      <div className="opj-page">
+        <header className="op-shell-bar">
+          <div className="op-shell-bar__inner">
+            <a className="op-shell-logo" href="/" aria-label={TXT.homeLabel}>
+              <BrandLogo />
+            </a>
+            <a className="op-shell-link" href={journal.path}>
+              {journal.name}
             </a>
           </div>
-        </div>
-      </footer>
+        </header>
+
+        <main id="opj-main" className="opj">
+          {children}
+        </main>
+
+        <footer className="op-shell-foot">
+          <div className="op-shell-foot__inner">
+            <span className="op-shell-foot__logo" role="img" aria-label="온팜">
+              <BrandLogo />
+            </span>
+            <div className="op-shell-foot__right">
+              {hasPosts ? (
+                <p className="op-shell-foot__line">
+                  <a className="op-shell-foot__link" href={journal.path}>
+                    {journal.name}
+                  </a>
+                </p>
+              ) : null}
+              <p className="op-shell-foot__line">
+                <span className="op-shell-foot__q">{TXT.footQuestion}</span>
+                <a className="op-shell-foot__link" href={PARTNER_PATH}>
+                  {TXT.footLink}
+                </a>
+              </p>
+              <a
+                className="op-shell-foot__sns"
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={TXT.instaLabel}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  aria-hidden="true"
+                  focusable="false"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
     </>
   );
 }

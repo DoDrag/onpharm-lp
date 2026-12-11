@@ -9,9 +9,19 @@
    - 자간 0. 강조색은 오렌지 하나. 오렌지는 읽는 글자색으로 쓰지 않는다(밑줄, 점, 버튼에만).
    ========================================================================= */
 
+/* 글이 짧아도 바닥글이 화면 맨 아래에 놓이게 한다(바닥글 밑에 빈 띠가 남지 않게). */
+.opj-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
 .opj {
   --opj-cream: #FEF9F4;
-  display: block;
+  display: flex; /* 남는 높이를 맨 아래 띠(.opj-close) 위에 두려고 세로로 쌓는다 */
+  flex-direction: column;
+  flex: 1 0 auto;
   background: var(--op-bg);
   color: var(--op-ink);
   font-family: var(--op-font-sans);
@@ -21,6 +31,9 @@
   letter-spacing: 0;
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+.opj > * {
+  flex: 0 0 auto;
 }
 .opj *,
 .opj *::before,
@@ -408,6 +421,7 @@
 
 /* ---- 맨 아래 띠: 첫 화면으로 가는 버튼 하나 ------------------------------ */
 .opj-close {
+  margin-top: auto; /* 글이 짧으면 남는 높이는 이 띠 위에 생긴다 */
   padding: 64px 0 72px;
   background: var(--opj-cream);
   text-align: center;
